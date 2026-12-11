@@ -8,8 +8,6 @@ price Numeric(10,2),
 stock Int Default 0
 );
 
-ALTER TABLE books
-    ALTER COLUMN title TYPE VARCHAR(100);
 
 select * from books;
 
@@ -21,10 +19,6 @@ phone Varchar(20),
 city Varchar(20),
 country Varchar(20)
 );
-
-ALTER TABLE customers
-    ALTER COLUMN country TYPE VARCHAR(100),
-    ALTER COLUMN city TYPE VARCHAR(100);
 
 select * from customers;
 
@@ -145,11 +139,8 @@ Order By Total_Amount DESC
 Limit 1;
 
 -- Q9.Calculate the Stock Remaining after Fulfilling orders.
-SELECT b.book_id,
-       b.title,
-       b.stock,
-       COALESCE(SUM(o.quantity), 0) AS total_ordered,
-       b.stock - COALESCE(SUM(o.quantity), 0) AS remaining_stock
+SELECT b.book_id,b.title,b.stock,COALESCE(SUM(o.quantity), 0) AS total_ordered,
+b.stock - COALESCE(SUM(o.quantity), 0) AS remaining_stock
 FROM Books b
 LEFT JOIN Orders o ON b.book_id = o.book_id
 GROUP BY b.book_id, b.title, b.stock
